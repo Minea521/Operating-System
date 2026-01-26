@@ -1,0 +1,16 @@
+#!/bin/bash
+# mycal - simple calculator
+
+if [ $# -ne 1 ]; then
+    echo "Usage: $0 'expression'"
+    echo "Example: $0 '2+3' or $0 '4*5'"
+    exit 1
+fi
+
+# Evaluate the expression using bc (handles both int and float)
+result=$(echo "$1" | bc -l)
+
+# Format output (remove trailing zeros for integer results)
+formatted_result=$(echo "$result" | sed -e 's/\.0*$//' -e 's/\.$//')
+
+echo "Result of $1 = $formatted_result"

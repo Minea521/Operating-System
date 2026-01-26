@@ -1,0 +1,4 @@
+#!/bin/bash
+
+y="Rani"
+echo "The value of y is: $y"

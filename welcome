@@ -1,0 +1,81 @@
+#!/bin/bash
+#!/bin/bash
+
+# Extended rainbow palette for smoother animation
+colors=(196 202 208 214 220 226 190 154 118 82 46 47 48 49 50 51 45 39 33 27 21 57 93 129 165 201 200 199)
+
+# Clear screen
+clear
+
+# BONJOUR ASCII art - smaller version
+bonjour_art=(
+    "╔══════════════════════╗"
+    "║     B O N J O U R    ║"
+    "╚══════════════════════╝"
+)
+
+# MINEA ASCII art
+minea_art=(
+    " ███╗   ███╗██╗███╗   ██╗███████╗ █████╗ "
+    " ████╗ ████║██║████╗  ██║██╔════╝██╔══██╗"
+    " ██╔████╔██║██║██╔██╗ ██║█████╗  ███████║"
+    " ██║╚██╔╝██║██║██║╚██╗██║██╔══╝  ██╔══██║"
+    " ██║ ╚═╝ ██║██║██║ ╚████║███████╗██║  ██║"
+    " ╚═╝     ╚═╝╚═╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝"
+)
+
+# Animation loop - top to bottom then bottom to top
+for direction in 1 -1; do
+    for offset in {0..29}; do
+        clear
+        echo -e "\n\n"
+        
+        # Display BONJOUR with animated colors (top to bottom)
+        for i in {0..2}; do
+            if [ $direction -eq 1 ]; then
+                # Top to bottom wave
+                color_idx=$(((i + offset) % ${#colors[@]}))
+            else
+                # Bottom to top wave
+                color_idx=$((( (2 - i) + offset) % ${#colors[@]}))
+            fi
+            color=${colors[$color_idx]}
+            echo -e "\033[5;38;5;${color}m${bonjour_art[$i]}\033[0m"
+        done
+        
+        echo -e "\n"
+        
+        # Display MINEA with animated colors (bottom to top when direction is -1)
+        for i in {0..5}; do
+            if [ $direction -eq 1 ]; then
+                # Top to bottom wave
+                color_idx=$(((i + offset + 8) % ${#colors[@]}))
+            else
+                # Bottom to top wave
+                color_idx=$((( (5 - i) + offset + 8) % ${#colors[@]}))
+            fi
+            color=${colors[$color_idx]}
+            echo -e "\033[5;38;5;${color}m${minea_art[$i]}\033[0m"
+        done
+        
+        # Stylish welcome message (NO BOX)
+        echo -e "\n\033[1;95m"
+        echo "     ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ "
+        echo "         W E L C O M E   M I N E A"
+        echo "     ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ ━ "
+        echo -e "\033[0m"
+        
+        # Stylish date and time display
+        echo -e "\033[1;96m"
+        echo "   ═════════════════════════════════════"
+        echo "       $(date '+%A, %d %B %Y')"
+        echo "       $(date '+%H:%M:%S')"
+        echo "   ═════════════════════════════════════"
+        echo -e "\033[0m"
+        
+        echo -e "\n\033[3;90m   Ready for your commands...\033[0m\n"
+        
+        # Animation speed
+        sleep 0.1
+    done
+done
