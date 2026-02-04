@@ -1,0 +1,50 @@
+   24  nano syscall1.c
+   25  ./syscall1.c
+   26  ls
+   27  ./syscall1.c
+   28  rm -r syscall1.c
+   29  ls
+   30  cat syscall1.c
+   31  touch syscall1.c
+   32  cat syscall1.c
+   33  nano syscall1.c
+   34  ls
+   35  ./syscall1
+   36  ./syscall1.c
+   37  ls
+   38  ./syscall1
+   39  gcc syscall1.c -o output
+   40  sudo apt update
+   41  sudo apt install build-essential -y
+   42  sudo apt update
+   43  sudo apt install build-essential -y
+   44  cd class_activity
+   45  ls
+   46  cd class_activity1
+   47  ./syscall1.c
+   48  gcc syscall1.c -o syscall1
+   49  ./syscall1
+   50  mkdir class_activity
+   51  cd class_activity
+   52  nona syscall.c
+   53  nano syscall.c
+   54  ./syscall.c
+   55  ls
+   56  ./syscall.c
+   57  nano syscall.c
+   58  ./syscall.c
+   59  cd class_activity1
+   60  touch result.txt
+   61  touch copyresult.txt
+   62  ls
+   63  nano result.txt
+   64  cat result.txt
+   65  nano syscall1.c
+   66  nano syscall.c
+   67  cd class_activity1
+   68  ls
+   69  nano syscall.c
+   70  gcc syscall.c -o syscall
+   71  ./syscall
+   72  cat copyresult.txt
+   73  history | tail -n 50 > /home/minea/class_activity1/syscall_commands_history.txt

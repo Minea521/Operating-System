@@ -1,0 +1,15 @@
+   81  scp -r class_activity1 gic-chea-chanminea@192.168.20.227:/home/gic-chea-chanminea
+   82  ssh gic-chea-chanminea@192.168.20.227
+   83  ssh gic-chea-chanminea@192.168.20.227 -p
+   84  ssh gic-chea-chanminea@192.168.20.227 
+   85  cd class_activity1
+   86  cd ..
+   87  mkdir class_activity2
+   88  cd class_activity2
+   89  touch folkchild.c
+   90  nano folkchild.c
+   91  gcc -o folkchild folkchild.c
+   92  nano folkchild.c
+   93  gcc -o folkchild folkchild.c
+   94  ./folkchild > result_folkchild.txt
+   95  history | tail -n 15 > command_used_forkchild.txt
